@@ -5,6 +5,7 @@ import 'package:couple_schedule_app/features/my/data/models/user_nickname_update
 import 'package:couple_schedule_app/features/my/presentation/providers/nickname_update_notifier.dart';
 import 'package:couple_schedule_app/features/my/presentation/providers/register_profile_image_notifier.dart';
 import 'package:couple_schedule_app/features/my/presentation/providers/update_profile_image_notifier.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -121,6 +122,23 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
         );
       },
     );
+  }
+
+  String _getProfileImageErrorMessage(Object? error) {
+    if (error is DioException) {
+      final statusCode = error.response?.statusCode;
+      final data = error.response?.data;
+
+      if (statusCode == 413) {
+        return '이미지 용량은 10MB 이하여야 해요';
+      }
+
+      if (statusCode == 400 && data is String && data.isNotEmpty) {
+        return data;
+      }
+    }
+
+    return '프로필 사진을 변경하지 못했어요';
   }
 
   @override
@@ -308,7 +326,11 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
 
                         if (result.hasError) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('프로필 사진을 변경하지 못했어요')),
+                            SnackBar(
+                              content: Text(
+                                _getProfileImageErrorMessage(result.error),
+                              ),
+                            ),
                           );
 
                           return;
@@ -324,7 +346,11 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
 
                         if (result.hasError) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('프로필 사진을 변경하지 못했어요')),
+                            SnackBar(
+                              content: Text(
+                                _getProfileImageErrorMessage(result.error),
+                              ),
+                            ),
                           );
 
                           return;
