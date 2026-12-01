@@ -11,6 +11,7 @@ import 'package:couple_schedule_app/features/schedule/presentation/providers/sch
 import 'package:couple_schedule_app/features/schedule/presentation/providers/schedule_update_notifier.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/widgets/picker_field.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/widgets/schedule_type_button.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -99,6 +100,19 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
     final minute = time.minute.toString().padLeft(2, '0');
 
     return '$hour:$minute:00';
+  }
+
+  String _getScheduleErrorMessage(Object? error) {
+    if (error is DioException) {
+      final statusCode = error.response?.statusCode;
+      final data = error.response?.data;
+
+      if (statusCode == 400 && data is String && data.isNotEmpty) {
+        return data;
+      }
+    }
+
+    return widget.isEditing ? '일정을 수정하지 못했어요' : '일정을 추가하지 못했어요';
   }
 
   @override
@@ -211,11 +225,7 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                     if (result.hasError) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
-                            widget.isEditing
-                                ? '일정을 수정하지 못했어요'
-                                : '알정울 추가하지 못했어요',
-                          ),
+                          content: Text(_getScheduleErrorMessage(result.error)),
                         ),
                       );
 
