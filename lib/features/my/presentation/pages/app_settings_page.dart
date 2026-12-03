@@ -6,6 +6,7 @@ import 'package:couple_schedule_app/features/my/presentation/widgets/setting_row
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class AppSettingsPage extends ConsumerStatefulWidget {
   const AppSettingsPage({super.key});
@@ -15,6 +16,25 @@ class AppSettingsPage extends ConsumerStatefulWidget {
 }
 
 class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
+  String? _appVersion;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _loadAppVersion();
+  }
+
+  Future<void> _loadAppVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+
+    if (!mounted) return;
+
+    setState(() {
+      _appVersion = packageInfo.version;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -195,10 +215,11 @@ class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
                 Card(
                   child: Column(
                     children: [
-                      const SizedBox(height: 8),
-                      SettingRow(title: '앱 버전'),
-                      Divider(height: 1, thickness: 1),
-                      SettingRow(title: '오픈소스 라이선스'),
+                      SettingRow(
+                        title: '앱 버전',
+                        value: _appVersion,
+                        showChevron: false,
+                      ),
                     ],
                   ),
                 ),

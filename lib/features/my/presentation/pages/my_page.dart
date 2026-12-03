@@ -145,6 +145,7 @@ class _MyPageState extends ConsumerState<MyPage> {
                         title: '우리가 만난 날짜',
                         value: metDateText,
                         isConnectedCouple: isConnectedCouple,
+                        showChevron: false,
                         onTap: couple.isLoading
                             ? null
                             : isConnectedCouple
