@@ -5,11 +5,15 @@ import 'package:couple_schedule_app/features/auth/presentation/providers/auto_lo
 import 'package:couple_schedule_app/features/main/presentation/pages/main_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 Future<void> main() async {
   // Flutter 초기화
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+
+  // 스플래시 화면 유지
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   // Dio 인터셉터 등록
   DioClient.initialize();
@@ -40,11 +44,33 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class AuthGate extends ConsumerWidget {
+class AuthGate extends ConsumerStatefulWidget {
   const AuthGate({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends ConsumerState<AuthGate> {
+  @override
+  void initState() {
+    super.initState();
+    _initializeSplash();
+  }
+
+  Future _initializeSplash() async {
+    try {
+      await Future.wait([
+        Future<void>.delayed(const Duration(seconds: 1)),
+        ref.read(autoLoginProvider.future),
+      ], eagerError: false);
+    } finally {
+      FlutterNativeSplash.remove();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final autoLoginState = ref.watch(autoLoginProvider);
 
     return autoLoginState.when(
