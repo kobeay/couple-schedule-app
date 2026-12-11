@@ -22,7 +22,7 @@
 | Dart SDK | 3.11.5 |
 | 핵심 패키지 | Riverpod, Dio, Flutter Secure Storage, Table Calendar |
 | 개발 환경 | Windows, macOS, Visual Studio Code |
-| 테스트 기기 | Galaxy S10 (Android 12), iPhone 13 mini (iOS 18.7.8) |
+| 테스트 기기 | Galaxy S10 (Android 12), iPhone 13 mini (iOS 27.2.1) |
 | 테스트 | Flutter Test, Mobile MCP |
 | CI | GitHub Actions |
 | 버전 관리 | Git, GitHub |
