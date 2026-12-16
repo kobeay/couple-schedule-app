@@ -133,6 +133,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                                         ? days == null
                                               ? '날짜 미설정'
                                               : '$days일'
+                                        : todayScheduleCount == null
+                                        ? '조회 실패'
                                         : '$todayScheduleCount개',
                                     style: textTheme.displayLarge?.copyWith(
                                       color: theme.colorScheme.primary,
