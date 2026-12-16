@@ -39,7 +39,7 @@ void main() {
         overrides: [
           coupleProvider.overrideWith((ref) async => couple),
           userInfoProvider.overrideWith((ref) async => testUser),
-          receivedInvitaionsProvider.overrideWith((ref) async => []),
+          receivedInvitationsProvider.overrideWith((ref) async => []),
         ],
         child: const MaterialApp(home: CoupleManagementPage()),
       ),
