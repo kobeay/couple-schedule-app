@@ -53,7 +53,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         ref.invalidate(userInfoProvider);
         ref.invalidate(coupleProvider);
         ref.invalidate(monthlySchedulesProvider);
-        ref.invalidate(receivedInvitaionsProvider);
+        ref.invalidate(receivedInvitationsProvider);
 
         Navigator.pushReplacement(
           context,

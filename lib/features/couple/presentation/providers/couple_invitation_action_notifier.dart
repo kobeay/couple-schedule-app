@@ -36,7 +36,7 @@ class CoupleInvitationActionNotifier extends AsyncNotifier<void> {
         debugPrint('초대 수락 실패: $error');
       }
     } else {
-      ref.invalidate(receivedInvitaionsProvider);
+      ref.invalidate(receivedInvitationsProvider);
       ref.invalidate(coupleProvider);
       ref.invalidate(monthlySchedulesProvider);
     }
@@ -61,7 +61,7 @@ class CoupleInvitationActionNotifier extends AsyncNotifier<void> {
         debugPrint('초대 거절 실패: $error');
       }
     } else {
-      ref.invalidate(receivedInvitaionsProvider);
+      ref.invalidate(receivedInvitationsProvider);
     }
   }
 }
