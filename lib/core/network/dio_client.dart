@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 
 class DioClient {
   static final BaseOptions _options = BaseOptions(
-    baseUrl: 'http://127.0.0.1:8080',
+    baseUrl: 'http://172.30.1.26:8080',
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 10),
     contentType: Headers.jsonContentType,
