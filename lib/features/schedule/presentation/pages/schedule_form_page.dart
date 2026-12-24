@@ -450,9 +450,9 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                                     return;
                                   }
 
-                                  final pickedTime = await showTimePicker(
+                                  final pickedTime = await showCustomTimePicker(
                                     context: context,
-                                    initialTime: _endTime ?? TimeOfDay.now(),
+                                    initialTime: _startTime ?? TimeOfDay.now(),
                                   );
 
                                   if (!mounted) return;
