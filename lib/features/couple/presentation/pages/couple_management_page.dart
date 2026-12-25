@@ -26,7 +26,7 @@ class _CoupleManagementPageState extends ConsumerState<CoupleManagementPage> {
     Future.microtask(() {
       if (!mounted) return;
 
-      ref.invalidate(receivedInvitaionsProvider);
+      ref.invalidate(receivedInvitationsProvider);
       ref.invalidate(coupleProvider);
     });
   }
@@ -37,7 +37,7 @@ class _CoupleManagementPageState extends ConsumerState<CoupleManagementPage> {
 
     final userInfo = ref.watch(userInfoProvider);
     final coupleInfo = ref.watch(coupleProvider);
-    final receivedInvitaions = ref.watch(receivedInvitaionsProvider);
+    final receivedInvitaions = ref.watch(receivedInvitationsProvider);
     final invitationActionState = ref.watch(coupleInvitationActionProvider);
     final disconnectionState = ref.watch(coupleDisconnectionNotifier);
 

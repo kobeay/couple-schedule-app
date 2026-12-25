@@ -9,6 +9,7 @@ import 'package:couple_schedule_app/features/schedule/presentation/pages/repeat_
 import 'package:couple_schedule_app/features/schedule/presentation/providers/schedule_create_notifier.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/providers/schedule_delete_notifier.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/providers/schedule_update_notifier.dart';
+import 'package:couple_schedule_app/features/schedule/presentation/widgets/custom_time_picker.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/widgets/picker_field.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/widgets/schedule_type_button.dart';
 import 'package:dio/dio.dart';
@@ -390,7 +391,7 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                                 icon: Icons.access_time_rounded,
                                 isPlaceholder: _startTime == null,
                                 onTap: () async {
-                                  final pickedTime = await showTimePicker(
+                                  final pickedTime = await showCustomTimePicker(
                                     context: context,
                                     initialTime: _startTime ?? TimeOfDay.now(),
                                   );
@@ -449,9 +450,9 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                                     return;
                                   }
 
-                                  final pickedTime = await showTimePicker(
+                                  final pickedTime = await showCustomTimePicker(
                                     context: context,
-                                    initialTime: _endTime ?? TimeOfDay.now(),
+                                    initialTime: _startTime ?? TimeOfDay.now(),
                                   );
 
                                   if (!mounted) return;
