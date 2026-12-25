@@ -2,7 +2,7 @@ name: couple_schedule_app
 description: "Couple Schedule App"
 publish_to: "none"
 
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: ^3.11.5
