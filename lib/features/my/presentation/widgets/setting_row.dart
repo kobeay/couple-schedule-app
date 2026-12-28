@@ -7,6 +7,7 @@ class SettingRow extends StatelessWidget {
   final String? value;
   final VoidCallback? onTap;
   final bool? isConnectedCouple;
+  final bool showChevron;
 
   const SettingRow({
     super.key,
@@ -14,6 +15,7 @@ class SettingRow extends StatelessWidget {
     this.value,
     this.onTap,
     this.isConnectedCouple,
+    this.showChevron = true,
   });
 
   @override
@@ -47,12 +49,14 @@ class SettingRow extends StatelessWidget {
                 ),
               ),
             ],
-            const SizedBox(width: 6),
-            const Icon(
-              CupertinoIcons.chevron_right,
-              size: 16,
-              color: AppColors.textDisabled,
-            ),
+            if (showChevron) ...[
+              const SizedBox(width: 6),
+              const Icon(
+                CupertinoIcons.chevron_right,
+                size: 16,
+                color: AppColors.textDisabled,
+              ),
+            ],
           ],
         ),
       ),

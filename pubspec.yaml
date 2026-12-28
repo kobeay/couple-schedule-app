@@ -2,7 +2,7 @@ name: couple_schedule_app
 description: "Couple Schedule App"
 publish_to: "none"
 
-version: 1.0.0+1
+version: 1.0.0+4
 
 environment:
   sdk: ^3.11.5
@@ -18,6 +18,10 @@ dependencies:
   email_validator: ^3.0.0
   flutter_secure_storage: ^11.2.0
   image_picker: ^1.2.4
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
+  permission_handler: 12.0.3
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
@@ -34,8 +38,19 @@ flutter:
 
 flutter_launcher_icons:
   android: true
-  ios: false
+  ios: true
   image_path: "assets/images/app_icon.png"
 
   adaptive_icon_background: "#FFD6E5"
   adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
+
+flutter_native_splash:
+  color: "#FFD6E5"
+  image: assets/images/app_icon_foreground.png
+  android: true
+  ios: true
+  web: false
+
+  android_12:
+    color: "#FFD6E5"
+    image: assets/images/splash_android12.png

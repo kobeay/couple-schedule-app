@@ -7,6 +7,7 @@ import 'package:couple_schedule_app/features/auth/data/models/refresh_request.da
 import 'package:couple_schedule_app/features/auth/data/models/sign_up_request.dart';
 import 'package:couple_schedule_app/features/auth/data/models/user_response.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 
 class AuthRepository {
   final AuthApi _authApi;
@@ -58,7 +59,19 @@ class AuthRepository {
     return await _authApi.getMyInfo();
   }
 
-  Future<void> logout(RefreshRequest request) {
-    return _authApi.logout(request);
+  Future<void> logout() async {
+    try {
+      final refreshToken = await _tokenStorage.getRefreshToken();
+
+      if (refreshToken != null) {
+        final request = RefreshRequest(refreshToken: refreshToken);
+
+        await _authApi.logout(request);
+      }
+    } on DioException catch (e) {
+      debugPrint('서버 로그아웃 실패: ${e.response?.statusCode}');
+    } finally {
+      await _tokenStorage.deleteToken();
+    }
   }
 }

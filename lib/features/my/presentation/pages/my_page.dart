@@ -145,6 +145,7 @@ class _MyPageState extends ConsumerState<MyPage> {
                         title: '우리가 만난 날짜',
                         value: metDateText,
                         isConnectedCouple: isConnectedCouple,
+                        showChevron: false,
                         onTap: couple.isLoading
                             ? null
                             : isConnectedCouple
@@ -176,8 +177,6 @@ class _MyPageState extends ConsumerState<MyPage> {
                           );
                         },
                       ),
-                      Divider(height: 1, thickness: 1),
-                      SettingRow(title: '알림 설정', value: '켜짐'),
                       Divider(height: 1, thickness: 1),
                       SettingRow(
                         title: '앱 설정',

@@ -8,8 +8,10 @@ import 'package:couple_schedule_app/features/my/presentation/providers/update_pr
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class ProfileEditPage extends ConsumerStatefulWidget {
   final String nickname;
@@ -35,18 +37,49 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
   XFile? _selectedImage;
 
   Future<void> _pickImage(ImageSource source) async {
-    final image = await _imagePicker.pickImage(
-      source: source,
-      maxWidth: 1024,
-      maxHeight: 1024,
-      imageQuality: 80,
-    );
+    try {
+      final image = await _imagePicker.pickImage(
+        source: source,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        imageQuality: 80,
+      );
 
-    if (image == null || !mounted) return;
+      if (image == null || !mounted) return;
 
-    setState(() {
-      _selectedImage = image;
-    });
+      setState(() {
+        _selectedImage = image;
+      });
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+
+      String message;
+      bool showSettings = false;
+
+      if (e.code == 'camera_access_denied') {
+        message = '설정에서 카메라 접근 권한을 허용해 주세요';
+        showSettings = true;
+      } else if (e.code == 'photo_access_denied') {
+        message = '설정에서 사진 접근 권한을 허용해 주세요';
+        showSettings = true;
+      } else {
+        message = '사진을 불러오지 못했어요';
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: showSettings
+              ? SnackBarAction(
+                  label: '설정',
+                  onPressed: () {
+                    openAppSettings();
+                  },
+                )
+              : null,
+        ),
+      );
+    }
   }
 
   void _showImagePickerBottomSheet() {

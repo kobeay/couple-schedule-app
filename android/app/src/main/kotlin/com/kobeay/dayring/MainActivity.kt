@@ -1,4 +1,4 @@
-package com.kobeay.couple_schedule_app
+package com.kobeay.dayring
 
 import io.flutter.embedding.android.FlutterActivity
 

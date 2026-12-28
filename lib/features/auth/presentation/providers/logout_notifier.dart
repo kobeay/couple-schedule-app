@@ -1,8 +1,6 @@
 import 'dart:async';
 
-import 'package:couple_schedule_app/features/auth/data/models/refresh_request.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/auth_repository_provider.dart';
-import 'package:couple_schedule_app/features/auth/presentation/providers/token_storage_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,21 +18,8 @@ class LogoutNotifier extends AsyncNotifier<void> {
 
     state = await AsyncValue.guard(() async {
       final repository = ref.read(authRepositoryProvider);
-      final tokenStorage = ref.read(tokenStorageProvider);
 
-      try {
-        final refreshToken = await tokenStorage.getRefreshToken();
-
-        if (refreshToken != null) {
-          final request = RefreshRequest(refreshToken: refreshToken);
-
-          await repository.logout(request);
-        }
-      } catch (error) {
-        debugPrint('서버 로그아웃 처리 실패: $error');
-      }
-
-      await tokenStorage.deleteToken();
+      await repository.logout();
     });
 
     if (state.hasError) {

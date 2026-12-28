@@ -6,6 +6,7 @@ import 'package:couple_schedule_app/features/auth/presentation/widgets/auth_fiel
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SignUpPage extends ConsumerStatefulWidget {
   const SignUpPage({super.key});
@@ -42,6 +43,20 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
       setState(() {
         _emailServerError = null;
       });
+    }
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    final uri = Uri.parse('https://kobeay.github.io/dayring/privacy.html');
+
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+
+    if (!mounted) return;
+
+    if (!launched) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('개인정보 처리방침을 열지 못했어요')));
     }
   }
 
@@ -237,6 +252,19 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                         child: const Text('로그인'),
                       ),
                     ],
+                  ),
+
+                  Center(
+                    child: GestureDetector(
+                      onTap: _openPrivacyPolicy,
+                      child: Text(
+                        '개인정보 처리방침',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: AppColors.textTertiary,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),

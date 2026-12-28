@@ -6,6 +6,8 @@ import 'package:couple_schedule_app/features/my/presentation/widgets/setting_row
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AppSettingsPage extends ConsumerStatefulWidget {
   const AppSettingsPage({super.key});
@@ -15,6 +17,39 @@ class AppSettingsPage extends ConsumerStatefulWidget {
 }
 
 class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
+  String? _appVersion;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _loadAppVersion();
+  }
+
+  Future<void> _loadAppVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+
+    if (!mounted) return;
+
+    setState(() {
+      _appVersion = packageInfo.version;
+    });
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    final uri = Uri.parse('https://kobeay.github.io/dayring/privacy.html');
+
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+
+    if (!mounted) return;
+
+    if (!launched) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('개인정보 처리방침을 열지 못했어요')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -195,10 +230,13 @@ class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
                 Card(
                   child: Column(
                     children: [
-                      const SizedBox(height: 8),
-                      SettingRow(title: '앱 버전'),
-                      Divider(height: 1, thickness: 1),
-                      SettingRow(title: '오픈소스 라이선스'),
+                      SettingRow(
+                        title: '앱 버전',
+                        value: _appVersion,
+                        showChevron: false,
+                      ),
+                      const Divider(height: 1, thickness: 1),
+                      SettingRow(title: '개인정보 처리방침', onTap: _openPrivacyPolicy),
                     ],
                   ),
                 ),

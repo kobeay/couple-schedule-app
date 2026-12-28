@@ -157,21 +157,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
                   const SizedBox(height: 24),
 
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () {},
-                      style: linkStyle.copyWith(
-                        foregroundColor: const WidgetStatePropertyAll(
-                          AppColors.textTertiary,
-                        ),
-                      ),
-                      child: const Text('비밀번호 찾기'),
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-
                   FilledButton(
                     onPressed: loginState.isLoading
                         ? null
@@ -192,72 +177,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Text('로그인'),
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  Row(
-                    children: [
-                      const Expanded(child: Divider(color: AppColors.outline)),
-                      Padding(
-                        padding: const EdgeInsetsGeometry.symmetric(
-                          horizontal: 10,
-                        ),
-                        child: Text(
-                          '또는',
-                          style: textTheme.bodySmall?.copyWith(
-                            color: AppColors.textDisabled,
-                          ),
-                        ),
-                      ),
-                      const Expanded(child: Divider(color: AppColors.outline)),
-                    ],
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  Column(
-                    children: [
-                      OutlinedButton(
-                        onPressed: () {},
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/images/google_logo.png',
-                              width: 25,
-                              height: 25,
-                            ),
-                            const SizedBox(width: 5),
-                            const Text('Google로 계속하기'),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 10),
-
-                      FilledButton(
-                        onPressed: () {},
-                        style: theme.outlinedButtonTheme.style?.copyWith(
-                          backgroundColor: const WidgetStatePropertyAll(
-                            AppColors.kakao,
-                          ),
-                          side: const WidgetStatePropertyAll(BorderSide.none),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/images/kakao_logo.png',
-                              width: 25,
-                              height: 25,
-                            ),
-                            const SizedBox(width: 5),
-                            const Text('카카오로 계속하기'),
-                          ],
-                        ),
-                      ),
-                    ],
                   ),
 
                   const SizedBox(height: 24),
