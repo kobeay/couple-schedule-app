@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/couple/data/models/couple_met_date_update_request.dart';
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_met_date_update_notifier.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/widgets/picker_field.dart';
@@ -107,16 +108,12 @@ class _MetDatePageState extends ConsumerState<MetDatePage> {
                         final result = ref.read(coupleMetDateUpdateNotifier);
 
                         if (result.hasError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('날짜를 수정하지 못했어요')),
-                          );
+                          AppSnackBar.error(context, '날짜를 수정하지 못했어요');
 
                           return;
                         }
 
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('만난 날짜를 수정했어요')),
-                        );
+                        AppSnackBar.success(context, '만난 날짜를 수정했어요');
 
                         Navigator.pop(context);
                       },

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/my/data/models/user_nickname_update_request.dart';
 import 'package:couple_schedule_app/features/my/presentation/providers/nickname_update_notifier.dart';
 import 'package:couple_schedule_app/features/my/presentation/providers/register_profile_image_notifier.dart';
@@ -66,19 +67,21 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
         message = '사진을 불러오지 못했어요';
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message),
-          action: showSettings
-              ? SnackBarAction(
-                  label: '설정',
-                  onPressed: () {
-                    openAppSettings();
-                  },
-                )
-              : null,
-        ),
-      );
+      if (showSettings) {
+        AppSnackBar.info(
+          context,
+          message,
+          action: SnackBarAction(
+            label: '설정',
+            textColor: AppColors.info,
+            onPressed: () {
+              openAppSettings();
+            },
+          ),
+        );
+      } else {
+        AppSnackBar.error(context, message);
+      }
     }
   }
 
@@ -310,17 +313,13 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
                     final isImageChanged = _selectedImage != null;
 
                     if (!isNicknameChanged && !isImageChanged) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('변경된 내용이 없어요')),
-                      );
+                      AppSnackBar.info(context, '변경된 내용이 없어요');
 
                       return;
                     }
 
                     if (nickname.length < 2 || nickname.length > 12) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('닉네임은 2~12자로 입력해 주세요')),
-                      );
+                      AppSnackBar.info(context, '닉네임은 2~12자로 입력해 주세요');
 
                       return;
                     }
@@ -339,9 +338,7 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
                       final result = ref.read(nicknameUpdateNotifier);
 
                       if (result.hasError) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('닉네임을 수정하지 못했어요')),
-                        );
+                        AppSnackBar.error(context, '닉네임을 수정하지 못했어요');
 
                         return;
                       }
@@ -358,12 +355,9 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
                         final result = ref.read(registerProfileImageNotifier);
 
                         if (result.hasError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                _getProfileImageErrorMessage(result.error),
-                              ),
-                            ),
+                          AppSnackBar.error(
+                            context,
+                            _getProfileImageErrorMessage(result.error),
                           );
 
                           return;
@@ -378,12 +372,9 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
                         final result = ref.read(updateProfileImageNotifier);
 
                         if (result.hasError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                _getProfileImageErrorMessage(result.error),
-                              ),
-                            ),
+                          AppSnackBar.error(
+                            context,
+                            _getProfileImageErrorMessage(result.error),
                           );
 
                           return;
@@ -391,9 +382,7 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
                       }
                     }
 
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('프로필을 수정했어요')));
+                    AppSnackBar.success(context, '프로필을 수정했어요');
 
                     Navigator.pop(context);
                   },

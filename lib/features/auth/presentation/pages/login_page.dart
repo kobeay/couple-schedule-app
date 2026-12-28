@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/auth/data/models/login_request.dart';
 import 'package:couple_schedule_app/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/login_notifier.dart';
@@ -81,9 +82,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           }
         }
 
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message)));
+        AppSnackBar.error(context, message);
       }
     });
 
@@ -206,10 +205,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           _passwordController.clear();
 
                           if (result == true) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('회원가입이 완료되었습니다. 로그인해 주세요.'),
-                              ),
+                            AppSnackBar.success(
+                              context,
+                              '회원가입이 완료되었습니다. 로그인해 주세요.',
                             );
                           }
                         },

@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/auth/data/models/sign_up_request.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/sign_up_notifier.dart';
 import 'package:couple_schedule_app/features/auth/presentation/validators/auth_validator.dart';
@@ -54,9 +55,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     if (!mounted) return;
 
     if (!launched) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('개인정보 처리방침을 열지 못했어요')));
+      AppSnackBar.error(context, '개인정보 처리방침을 열지 못했어요');
     }
   }
 
@@ -125,9 +124,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
           }
         }
 
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(errorMessage)));
+        AppSnackBar.error(context, errorMessage);
       }
     });
 
