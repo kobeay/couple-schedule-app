@@ -1,3 +1,4 @@
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/couple/data/models/couple_invitation_request.dart';
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_invitation_notifier.dart';
 import 'package:dio/dio.dart';
@@ -33,9 +34,7 @@ class _CoupleInvitationPageState extends ConsumerState<CoupleInvitationPage> {
 
     ref.listen(coupleInvitationProvider, (previous, next) {
       if (previous?.isLoading == true && next is AsyncData) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('초대 요청을 보냈습니다.')));
+        AppSnackBar.success(context, '초대 요청을 보냈습니다.');
 
         return;
       }
@@ -80,9 +79,7 @@ class _CoupleInvitationPageState extends ConsumerState<CoupleInvitationPage> {
           }
         }
 
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(errorMessage)));
+        AppSnackBar.error(context, errorMessage);
       }
     });
 

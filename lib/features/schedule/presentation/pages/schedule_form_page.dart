@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_provider.dart';
 import 'package:couple_schedule_app/features/schedule/data/models/repeat_type.dart';
 import 'package:couple_schedule_app/features/schedule/data/models/schedule_create_request.dart';
@@ -160,11 +161,7 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                       final endMinutes = _endTime!.hour * 60 + _endTime!.minute;
 
                       if (startMinutes >= endMinutes) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('종료 시간은 시작 시간보다 늦어야 해요'),
-                          ),
-                        );
+                        AppSnackBar.info(context, '종료 시간은 시작 시간보다 늦어야 해요');
                         return;
                       }
                     }
@@ -173,11 +170,7 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                         DateUtils.dateOnly(
                           _repeatEndDate!,
                         ).isBefore(DateUtils.dateOnly(_selectedDate))) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('반복 종료일은 일정 시작일보다 빠를 수 없어요'),
-                        ),
-                      );
+                      AppSnackBar.info(context, '반복 종료일은 일정 시작일보다 빠를 수 없어요');
                       return;
                     }
 
@@ -224,21 +217,17 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                         : ref.read(scheduleCreateNotifier);
 
                     if (result.hasError) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(_getScheduleErrorMessage(result.error)),
-                        ),
+                      AppSnackBar.error(
+                        context,
+                        _getScheduleErrorMessage(result.error),
                       );
 
                       return;
                     }
 
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          widget.isEditing ? '일정을 수정했어요' : '일정을 추가했어요',
-                        ),
-                      ),
+                    AppSnackBar.success(
+                      context,
+                      widget.isEditing ? '일정을 수정했어요' : '일정을 추가했어요',
                     );
 
                     Navigator.pop(context, true);
@@ -442,11 +431,11 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                                 isPlaceholder: _endTime == null,
                                 onTap: () async {
                                   if (_startTime == null) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text('시작 시간을 먼저 선택해 주세요'),
-                                      ),
+                                    AppSnackBar.info(
+                                      context,
+                                      '시작 시간을 먼저 선택해 주세요',
                                     );
+
                                     return;
                                   }
 
@@ -568,17 +557,11 @@ class _ScheduleFormPageState extends ConsumerState<ScheduleFormPage> {
                               final result = ref.read(scheduleDeleteNotifier);
 
                               if (result.hasError) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('일정을 삭제하지 못했어요'),
-                                  ),
-                                );
+                                AppSnackBar.error(context, '일정을 삭제하지 못했어요');
                                 return;
                               }
 
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('일정을 삭제했어요')),
-                              );
+                              AppSnackBar.success(context, '일정을 삭제했어요');
 
                               Navigator.pop(context, true);
                             },
