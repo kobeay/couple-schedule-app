@@ -4,6 +4,7 @@ import 'package:couple_schedule_app/features/auth/presentation/providers/user_in
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_provider.dart';
 import 'package:couple_schedule_app/features/home/presentation/widgets/schedule_group.dart';
 import 'package:couple_schedule_app/features/home/presentation/widgets/schedule_row.dart';
+import 'package:couple_schedule_app/features/notification/presentation/pages/notification_page.dart';
 import 'package:couple_schedule_app/features/schedule/data/models/schedule_list_response.dart';
 import 'package:couple_schedule_app/features/schedule/data/models/schedule_type.dart';
 import 'package:couple_schedule_app/features/schedule/presentation/providers/monthly_schedules_provider.dart';
@@ -100,6 +101,38 @@ class _HomePageState extends ConsumerState<HomePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                SizedBox(
+                  height: 48,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Text(
+                        'Dayring',
+                        style: textTheme.headlineLarge?.copyWith(
+                          color: AppColors.brandPink,
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const NotificationPage(),
+                              ),
+                            );
+                          },
+                          iconSize: 28,
+                          icon: Icon(Icons.notifications_outlined),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
                 Card(
                   margin: EdgeInsets.zero,
                   color: theme.colorScheme.primaryContainer,

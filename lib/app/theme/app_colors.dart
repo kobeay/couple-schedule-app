@@ -7,6 +7,9 @@ abstract final class AppColors {
   static const surface = Color(0xFFFFFFFF); // 카드, 입력창 등 흰색 표면
   static const surfaceMuted = Color(0xFFF5F3EE); // 구분이 필요한 연한 배경
 
+  // 브랜드
+  static const brandPink = Color(0xFFE887A8); // 데이링 브랜드 색상
+
   // Primary
   static const primary = Color(0xFFD2703D); // 주요 버튼, 강조 요소
   static const primaryContainer = Color(0xFFFFF6EE); // Primary 계열의 연한 배경
