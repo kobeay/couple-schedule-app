@@ -57,6 +57,8 @@ abstract final class AppSnackBar {
         duration = const Duration(seconds: 3);
     }
 
+    messenger.clearSnackBars();
+
     messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,

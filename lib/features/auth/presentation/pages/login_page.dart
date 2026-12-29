@@ -192,6 +192,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       const SizedBox(width: 5),
                       TextButton(
                         onPressed: () async {
+                          FocusManager.instance.primaryFocus?.unfocus();
+
                           final result = await Navigator.push<bool>(
                             context,
                             MaterialPageRoute(
