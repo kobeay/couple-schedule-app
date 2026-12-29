@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dayring DEV",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "debug",
+      "preLaunchTask": "ADB Reverse",
+      "toolArgs": [
+        "--flavor",
+        "dev",
+        "--dart-define=BASE_URL=http://127.0.0.1:8080"
+      ]
+    }
+  ]
+}
