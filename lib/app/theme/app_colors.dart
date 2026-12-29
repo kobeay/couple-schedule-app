@@ -24,9 +24,13 @@ abstract final class AppColors {
   static const outline = Color(0xFFECE8E0); // 입력창, 카드 등 기본 테두리
   static const outlineSubtle = Color(0xFFF2EFE9); // Divider 등 약한 구분선
   static const destructiveOutline = Color(0xFFECE0D8); // 삭제/위험 요소 테두리
+  static const infoOutline = Color(0xFFDFDBD3); // 안내 요소 테두리
 
   // 상태/기타
   static const destructive = Color(0xFFC97B6B); // 삭제, 오류 등 위험 요소
+  static const destructiveContainer = Color(0xFFFAEBE8); // 삭제, 오류 등 연한 배경
+  static const info = Color(0xFF6B6860); // 일반 안내 요소
+  static const infoContainer = Color(0xFFEEECE7); // 일반 안내 요소 연한 배경
   static const navigationInactive = Color(0xFFB4AFA3); // 선택되지 않은 네비게이션 아이콘
   static const switchInactive = Color(0xFFE4E1D8); // 꺼진 Switch
   static const calendarSaturday = Color(0xFF7C93C9); // 달력 토요일

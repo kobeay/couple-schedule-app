@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/user_info_provider.dart';
 import 'package:couple_schedule_app/features/couple/presentation/pages/couple_management_page.dart';
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_provider.dart';
@@ -158,11 +159,7 @@ class _MyPageState extends ConsumerState<MyPage> {
                                 );
                               }
                             : () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('커플 연결 후 이용할 수 있어요'),
-                                  ),
-                                );
+                                AppSnackBar.info(context, '커플 연결 후 이용할 수 있어요');
                               },
                       ),
                       Divider(height: 1, thickness: 1),

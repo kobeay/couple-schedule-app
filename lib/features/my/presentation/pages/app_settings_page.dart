@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/auth/presentation/pages/login_page.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/logout_notifier.dart';
 import 'package:couple_schedule_app/features/my/presentation/providers/delete_user_notifier.dart';
@@ -44,9 +45,7 @@ class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
     if (!mounted) return;
 
     if (!launched) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('개인정보 처리방침을 열지 못했어요')));
+      AppSnackBar.error(context, '개인정보 처리방침을 열지 못했어요');
     }
   }
 
@@ -134,11 +133,7 @@ class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
                                 if (!context.mounted) return;
 
                                 if (result.hasError) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('로그아웃에 실패했어요'),
-                                    ),
-                                  );
+                                  AppSnackBar.error(context, '로그아웃에 실패했어요');
 
                                   return;
                                 }
@@ -203,9 +198,7 @@ class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
                                 final result = ref.read(deleteUserNotifier);
 
                                 if (result.hasError) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text('회원탈퇴 실패했어요')),
-                                  );
+                                  AppSnackBar.error(context, '회원탈퇴 실패했어요');
 
                                   return;
                                 }

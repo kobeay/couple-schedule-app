@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/user_info_provider.dart';
 import 'package:couple_schedule_app/features/couple/presentation/pages/couple_invitation_page.dart';
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_disconnection_notifier.dart';
@@ -212,12 +213,7 @@ class _CoupleManagementPageState extends ConsumerState<CoupleManagementPage> {
 
                                   if (!context.mounted) return;
 
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('초대 코드를 복사했어요'),
-                                      duration: Duration(seconds: 2),
-                                    ),
-                                  );
+                                  AppSnackBar.success(context, '초대 코드를 복사했어요');
                                 },
                           child: const Text('코드 복사'),
                         ),
@@ -375,17 +371,17 @@ class _CoupleManagementPageState extends ConsumerState<CoupleManagementPage> {
                                                           coupleInvitationActionProvider,
                                                         );
 
-                                                        ScaffoldMessenger.of(
-                                                          context,
-                                                        ).showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              result.hasError
-                                                                  ? '초대 요청을 거절하지 못했어요'
-                                                                  : '초대 요청을 거절했어요',
-                                                            ),
-                                                          ),
-                                                        );
+                                                        if (result.hasError) {
+                                                          AppSnackBar.error(
+                                                            context,
+                                                            '초대 요청을 거절하지 못했어요',
+                                                          );
+                                                        } else {
+                                                          AppSnackBar.success(
+                                                            context,
+                                                            '초대 요청을 거절했어요',
+                                                          );
+                                                        }
                                                       },
                                                 child: const Text('거절'),
                                               ),
@@ -416,17 +412,17 @@ class _CoupleManagementPageState extends ConsumerState<CoupleManagementPage> {
                                                           coupleInvitationActionProvider,
                                                         );
 
-                                                        ScaffoldMessenger.of(
-                                                          context,
-                                                        ).showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              result.hasError
-                                                                  ? '초대 요청을 수락하지 못했어요'
-                                                                  : '커플 연결이 완료되었어요!',
-                                                            ),
-                                                          ),
-                                                        );
+                                                        if (result.hasError) {
+                                                          AppSnackBar.error(
+                                                            context,
+                                                            '초대 요청을 수락하지 못했어요',
+                                                          );
+                                                        } else {
+                                                          AppSnackBar.success(
+                                                            context,
+                                                            '커플 연결이 완료되었어요!',
+                                                          );
+                                                        }
                                                       },
                                                 child: const Text('수락'),
                                               ),
@@ -513,15 +509,17 @@ class _CoupleManagementPageState extends ConsumerState<CoupleManagementPage> {
                                     coupleDisconnectionNotifier,
                                   );
 
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        result.hasError
-                                            ? '커플 연결을 해제하지 못했어요'
-                                            : '커플 연결을 해제했어요',
-                                      ),
-                                    ),
-                                  );
+                                  if (result.hasError) {
+                                    AppSnackBar.error(
+                                      context,
+                                      '커플 연결을 해제하지 못했어요',
+                                    );
+                                  } else {
+                                    AppSnackBar.success(
+                                      context,
+                                      '커플 연결을 해제했어요',
+                                    );
+                                  }
                                 },
                           style: OutlinedButton.styleFrom(
                             backgroundColor: AppColors.background,
