@@ -11,11 +11,12 @@ class NotificationPage extends ConsumerStatefulWidget {
 }
 
 class _NotificationPageState extends ConsumerState<NotificationPage> {
+  // TODO: 실제 알림 설정 상태와 연동
+  final bool _isNotificationEnabled = false;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-
-    final bool isNotificationEnabled = false;
 
     return Scaffold(
       appBar: AppBar(
@@ -35,7 +36,7 @@ class _NotificationPageState extends ConsumerState<NotificationPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (!isNotificationEnabled) ...[
+                if (!_isNotificationEnabled) ...[
                   Card(
                     margin: EdgeInsets.zero,
                     child: Padding(
