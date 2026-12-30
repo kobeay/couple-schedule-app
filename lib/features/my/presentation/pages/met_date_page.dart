@@ -1,8 +1,8 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
 import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
+import 'package:couple_schedule_app/core/widgets/picker_field.dart';
 import 'package:couple_schedule_app/features/couple/data/models/couple_met_date_update_request.dart';
 import 'package:couple_schedule_app/features/couple/presentation/providers/couple_met_date_update_notifier.dart';
-import 'package:couple_schedule_app/features/schedule/presentation/widgets/picker_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

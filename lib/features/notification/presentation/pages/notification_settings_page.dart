@@ -1,7 +1,8 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
-import 'package:couple_schedule_app/features/my/presentation/widgets/setting_row.dart';
+import 'package:couple_schedule_app/core/widgets/custom_time_picker.dart';
+import 'package:couple_schedule_app/core/widgets/setting_row.dart';
 import 'package:couple_schedule_app/features/notification/presentation/pages/schedule_reminder_settings_page.dart';
-import 'package:couple_schedule_app/features/schedule/presentation/widgets/custom_time_picker.dart';
+import 'package:couple_schedule_app/features/notification/presentation/widgets/notification_switch_row.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,7 +47,7 @@ class _NotificationSettingsPageState
               children: [
                 Card(
                   margin: EdgeInsets.zero,
-                  child: _buildNotificationSettingRow(
+                  child: NotificationSwitchRow(
                     title: '전체 알림',
                     subtitle: '데이링의 새로운 소식을 받아보세요.',
                     value: _isNotificationEnabled,
@@ -64,7 +65,7 @@ class _NotificationSettingsPageState
                   margin: EdgeInsets.zero,
                   child: Column(
                     children: [
-                      _buildNotificationSettingRow(
+                      NotificationSwitchRow(
                         title: '상대방 개인 일정',
                         subtitle: '상대방의 공유 일정이 변경되면 알려드려요.',
                         value: _isPartnerScheduleEnabled,
@@ -76,7 +77,7 @@ class _NotificationSettingsPageState
                         },
                       ),
                       const Divider(height: 1, thickness: 1),
-                      _buildNotificationSettingRow(
+                      NotificationSwitchRow(
                         title: '우리 일정',
                         subtitle: '함께하는 일정이 변경되면 알려드려요.',
                         value: _isSharedScheduleEnabled,
@@ -97,7 +98,7 @@ class _NotificationSettingsPageState
                   margin: EdgeInsets.zero,
                   child: Column(
                     children: [
-                      _buildNotificationSettingRow(
+                      NotificationSwitchRow(
                         title: '일정 시작 전 알림',
                         subtitle: '일정 시작 전 미리 알려드려요.',
                         value: _isScheduleReminderEnabled,
@@ -136,7 +137,7 @@ class _NotificationSettingsPageState
                   margin: EdgeInsets.zero,
                   child: Column(
                     children: [
-                      _buildNotificationSettingRow(
+                      NotificationSwitchRow(
                         title: '오늘의 일정',
                         subtitle: '오늘 예정된 일정을 알려드려요.',
                         value: _isTodayScheduleEnabled,
@@ -175,68 +176,6 @@ class _NotificationSettingsPageState
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNotificationSettingRow({
-    required String title,
-    required String subtitle,
-    required bool value,
-    required ValueChanged<bool> onChanged,
-    bool enabled = true,
-  }) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return InkWell(
-      onTap: enabled ? () => onChanged(!value) : null,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: enabled
-                          ? AppColors.textPrimary
-                          : AppColors.textDisabled,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: textTheme.bodySmall?.copyWith(
-                      fontSize: 12,
-                      color: enabled
-                          ? AppColors.textSecondary
-                          : AppColors.textDisabled,
-                      height: 1.4,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Transform.scale(
-              scale: 0.85,
-              child: Switch(
-                value: enabled && value,
-                onChanged: enabled ? onChanged : null,
-                activeTrackColor: AppColors.primary,
-                activeThumbColor: AppColors.surface,
-                inactiveTrackColor: AppColors.switchInactive,
-                inactiveThumbColor: AppColors.surface,
-                trackOutlineColor: const WidgetStatePropertyAll(
-                  Colors.transparent,
-                ),
-              ),
-            ),
-          ],
         ),
       ),
     );
