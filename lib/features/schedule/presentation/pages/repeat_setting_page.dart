@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/core/widgets/selection_tile.dart';
 import 'package:couple_schedule_app/features/schedule/data/models/repeat_type.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -32,29 +33,6 @@ class _RepeatSettingPageState extends ConsumerState<RepeatSettingPage> {
     _selectedRepeatType = widget.selectedRepeatType;
     _selectedDate = widget.selectedDate;
     _hasEndDate = _selectedDate != null;
-  }
-
-  Widget _buildSelctionTile({
-    required String title,
-    required bool selected,
-    required VoidCallback onTap,
-  }) {
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return ListTile(
-      leading: Icon(
-        selected
-            ? Icons.radio_button_checked_rounded
-            : Icons.radio_button_unchecked_rounded,
-        color: selected ? colorScheme.primary : AppColors.textTertiary,
-      ),
-      title: Text(
-        title,
-        style: selected ? textTheme.titleMedium : textTheme.bodyLarge,
-      ),
-      onTap: onTap,
-    );
   }
 
   @override
@@ -97,7 +75,7 @@ class _RepeatSettingPageState extends ConsumerState<RepeatSettingPage> {
                   child: Column(
                     children: [
                       for (final type in RepeatType.values) ...[
-                        _buildSelctionTile(
+                        SelectionTile(
                           title: type.label,
                           selected: _selectedRepeatType == type,
                           onTap: () {
@@ -126,7 +104,7 @@ class _RepeatSettingPageState extends ConsumerState<RepeatSettingPage> {
                     margin: EdgeInsets.zero,
                     child: Column(
                       children: [
-                        _buildSelctionTile(
+                        SelectionTile(
                           title: '종료일 없음',
                           selected: !_hasEndDate,
                           onTap: () {
@@ -137,7 +115,7 @@ class _RepeatSettingPageState extends ConsumerState<RepeatSettingPage> {
                           },
                         ),
                         const Divider(height: 1, indent: 56, endIndent: 10),
-                        _buildSelctionTile(
+                        SelectionTile(
                           title: _hasEndDate
                               ? '${_selectedDate?.year}-${_selectedDate?.month.toString().padLeft(2, '0')}-${_selectedDate?.day.toString().padLeft(2, '0')}'
                               : '종료일 지정',
