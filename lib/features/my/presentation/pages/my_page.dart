@@ -8,6 +8,7 @@ import 'package:couple_schedule_app/features/my/presentation/pages/met_date_page
 import 'package:couple_schedule_app/features/my/presentation/pages/profile_edit_page.dart';
 import 'package:couple_schedule_app/features/my/presentation/widgets/profile_avatar.dart';
 import 'package:couple_schedule_app/features/my/presentation/widgets/setting_row.dart';
+import 'package:couple_schedule_app/features/notification/presentation/pages/notification_settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -170,6 +171,19 @@ class _MyPageState extends ConsumerState<MyPage> {
                             MaterialPageRoute<void>(
                               builder: (context) =>
                                   const CoupleManagementPage(),
+                            ),
+                          );
+                        },
+                      ),
+                      Divider(height: 1, thickness: 1),
+                      SettingRow(
+                        title: '알림 설정',
+                        value: '켜짐',
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (context) =>
+                                  const NotificationSettingsPage(),
                             ),
                           );
                         },

@@ -8,6 +8,7 @@ class SettingRow extends StatelessWidget {
   final VoidCallback? onTap;
   final bool? isConnectedCouple;
   final bool showChevron;
+  final bool enabled;
 
   const SettingRow({
     super.key,
@@ -16,6 +17,7 @@ class SettingRow extends StatelessWidget {
     this.onTap,
     this.isConnectedCouple,
     this.showChevron = true,
+    this.enabled = true,
   });
 
   @override
@@ -23,7 +25,7 @@ class SettingRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return InkWell(
-      onTap: onTap,
+      onTap: enabled ? onTap : null,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
         child: Row(
@@ -31,7 +33,7 @@ class SettingRow extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: isConnectedCouple == false
+                style: isConnectedCouple == false || enabled == false
                     ? textTheme.bodyLarge?.copyWith(
                         color: AppColors.textDisabled,
                       )
@@ -43,7 +45,7 @@ class SettingRow extends StatelessWidget {
               Text(
                 value!,
                 style: textTheme.bodySmall?.copyWith(
-                  color: isConnectedCouple == false
+                  color: isConnectedCouple == false || enabled == false
                       ? AppColors.textDisabled
                       : AppColors.textTertiary,
                 ),
