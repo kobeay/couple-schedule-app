@@ -73,7 +73,7 @@ class _AppSettingsPageState extends ConsumerState<AppSettingsPage> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
