@@ -10,6 +10,10 @@ abstract final class AppColors {
   // 브랜드
   static const brandPink = Color(0xFFE887A8); // 데이링 브랜드 색상
 
+  // 알림
+  static const notificationIconBackground = Color(0xFFF5F6F7); // 알림 아이콘 배경
+  static const notificationUnreadBackground = Color(0xFFFDF3F6); // 읽지 않은 알림 배경
+
   // Primary
   static const primary = Color(0xFFD2703D); // 주요 버튼, 강조 요소
   static const primaryContainer = Color(0xFFFFF6EE); // Primary 계열의 연한 배경
