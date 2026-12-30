@@ -1,4 +1,5 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
+import 'package:couple_schedule_app/features/notification/presentation/widgets/notification_tile.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -158,69 +159,6 @@ class _NotificationPageState extends ConsumerState<NotificationPage> {
     );
   }
 
-  Widget _buildNotificationItem(_NotificationItem notification) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      color: notification.isRead
-          ? AppColors.background
-          : AppColors.notificationUnreadBackground,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: AppColors.notificationIconBackground,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              notification.icon,
-              size: 20,
-              color: AppColors.brandPink,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        notification.title,
-                        style: textTheme.titleLarge,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      notification.time,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: AppColors.textTertiary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  notification.content,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                    height: 1.4,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildNotificationList() {
     final textTheme = Theme.of(context).textTheme;
 
@@ -228,7 +166,13 @@ class _NotificationPageState extends ConsumerState<NotificationPage> {
       padding: const EdgeInsets.only(top: 8, bottom: 24),
       children: [
         for (final notification in _notifications)
-          _buildNotificationItem(notification),
+          NotificationTile(
+            icon: notification.icon,
+            title: notification.title,
+            content: notification.content,
+            time: notification.time,
+            isRead: notification.isRead,
+          ),
         const SizedBox(height: 20),
         Text(
           '최근 14일간의 알림 내역이 표시돼요.',

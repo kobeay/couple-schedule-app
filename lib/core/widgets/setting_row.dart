@@ -6,7 +6,7 @@ class SettingRow extends StatelessWidget {
   final String title;
   final String? value;
   final VoidCallback? onTap;
-  final bool? isConnectedCouple;
+  final bool isMuted;
   final bool showChevron;
   final bool enabled;
 
@@ -15,7 +15,7 @@ class SettingRow extends StatelessWidget {
     required this.title,
     this.value,
     this.onTap,
-    this.isConnectedCouple,
+    this.isMuted = false,
     this.showChevron = true,
     this.enabled = true,
   });
@@ -23,6 +23,7 @@ class SettingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final useDisabledColor = isMuted || !enabled;
 
     return InkWell(
       onTap: enabled ? onTap : null,
@@ -33,7 +34,7 @@ class SettingRow extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: isConnectedCouple == false || enabled == false
+                style: useDisabledColor
                     ? textTheme.bodyLarge?.copyWith(
                         color: AppColors.textDisabled,
                       )
@@ -45,7 +46,7 @@ class SettingRow extends StatelessWidget {
               Text(
                 value!,
                 style: textTheme.bodySmall?.copyWith(
-                  color: isConnectedCouple == false || enabled == false
+                  color: useDisabledColor
                       ? AppColors.textDisabled
                       : AppColors.textTertiary,
                 ),

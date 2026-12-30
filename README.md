@@ -261,9 +261,9 @@ Provider를 통해 변경된 데이터를 반영할 수 있도록 구현했습�
 | --- | --- |
 | [AuthField](./lib/features/auth/presentation/widgets/auth_field.dart) | 인증 관련 입력 필드 |
 | [ProfileAvatar](./lib/features/my/presentation/widgets/profile_avatar.dart) | 프로필 이미지 표시 |
-| [SettingRow](./lib/features/my/presentation/widgets/setting_row.dart) | 설정 메뉴 구성 |
+| [SettingRow](./lib/core/widgets/setting_row.dart) | 설정 메뉴 구성 |
 | [ScheduleCard](./lib/features/schedule/presentation/widgets/schedule_card.dart) | 일정 정보 표시 |
-| [PickerField](./lib/features/schedule/presentation/widgets/picker_field.dart) | 일정 입력 관련 선택 필드 |
+| [PickerField](./lib/core/widgets/picker_field.dart) | 일정 입력 관련 선택 필드 |
 
 # 배포 및 출시
 

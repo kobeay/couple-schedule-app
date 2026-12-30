@@ -1,9 +1,9 @@
 import 'package:couple_schedule_app/app/theme/app_colors.dart';
 import 'package:couple_schedule_app/app/widgets/app_snack_bar.dart';
+import 'package:couple_schedule_app/core/widgets/setting_row.dart';
 import 'package:couple_schedule_app/features/auth/presentation/pages/login_page.dart';
 import 'package:couple_schedule_app/features/auth/presentation/providers/logout_notifier.dart';
 import 'package:couple_schedule_app/features/my/presentation/providers/delete_user_notifier.dart';
-import 'package:couple_schedule_app/features/my/presentation/widgets/setting_row.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
